@@ -19,7 +19,7 @@ val AwsVersion = "2.55.11"
 val JacksonVersion = "2.18.11"
 
 libraryDependencies ++= Seq(
-  "org.quartz-scheduler" % "quartz" % "2.5.0",
+  "org.quartz-scheduler" % "quartz" % "2.5.2",
   "org.scalatest" %% "scalatest" % "3.2.19",
   ws,
   "software.amazon.awssdk" % "s3" % AwsVersion,
