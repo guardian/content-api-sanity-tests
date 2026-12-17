@@ -3,12 +3,10 @@ package com.gu.contentapi.sanity.support
 import com.gu.contentapi.sanity.Config
 import org.scalatest.exceptions.TestPendingException
 import org.scalatest.Assertions
-import org.scalatest.matchers.should.Matchers
-import org.scalatest.concurrent.ScalaFutures
-import play.api.libs.ws.{WSClient, WSResponse, WSAuthScheme, WSRequest}
+import play.api.libs.ws.{WSClient, WSResponse, WSRequest}
 import scala.concurrent.duration._
 
-trait HttpRequestSupport extends ScalaFutures with Matchers with Assertions {
+trait HttpRequestSupport extends Assertions {
 
   def wsClient: WSClient
 
@@ -20,21 +18,6 @@ trait HttpRequestSupport extends ScalaFutures with Matchers with Assertions {
       request(Config.host + path + "&api-key=" + Config.apiKey)
     else
       request(Config.host + path + "?api-key=" + Config.apiKey)
-
-  def isCAPIShowingChange(capiURI: String, modifiedString: String, credentials: Option[(String, String)] = None) = {
-    val httpRequest = credentials match {
-      case Some((username, password)) =>
-        request(capiURI).withAuth(Config.previewUsernameCode, Config.previewPasswordCode, WSAuthScheme.BASIC)
-      case None =>
-        request(capiURI)
-    }
-    whenReady(httpRequest.get()) { result =>
-      withClue("Authentication failed, check credentials") {
-        result.status should not equal 401
-      }
-      result.body.contains(modifiedString)
-    }
-  }
 
   import HttpRequestSupport._
 

@@ -11,7 +11,7 @@ abstract class SanityTestBase(context: Context, override val wsClient: WSClient)
   extends AnyFlatSpec with Matchers with OptionValues
   with Eventually with Retries with ScalaFutures with IntegrationPatience
   with TestFailureHandlingSupport with CloudWatchReportingSupport
-  with HttpRequestSupport with XmlFileSupport {
+  with HttpRequestSupport {
 
   val testFailureHandler = context.testFailureHandler
   val cloudWatchReporter = context.cloudWatchReporter
