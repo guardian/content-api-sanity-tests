@@ -10,8 +10,6 @@ object Config {
   val host = sanityConfig.getString("host")
   val hostPublicSecure = sanityConfig.getString("host-public-secure")
   val previewHost = sanityConfig.getString("preview-host")
-  val previewUsernameCode = sanityConfig.getString("preview-username")
-  val previewPasswordCode = sanityConfig.getString("preview-password")
   val apiKey = sanityConfig.getString("api-key")
   val writeHost = sanityConfig.getString("write-host")
   val writePreviewHost = sanityConfig.getString("write-preview-host")

@@ -12,8 +12,6 @@ content-api-sanity-tests {
     host-public-secure="https://capi-public-secure-host/" # Only on PROD
     write-preview-host="https://capi-write-preview-host/"
     preview-host="https://capi-preview-host/"
-    preview-username="capi-preview-username"
-    preview-password="capi-preview-password"
     api-key="capi-api-key"
     write-host="https://write-host/"
     pager-duty-service-key="page-duty-service-key" # Set as 'invalid' if testing locally

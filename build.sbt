@@ -22,7 +22,6 @@ libraryDependencies ++= Seq(
   "org.quartz-scheduler" % "quartz" % "2.5.0",
   "org.scalatest" %% "scalatest" % "3.2.19",
   ws,
-  "software.amazon.awssdk" % "s3" % AwsVersion,
   "software.amazon.awssdk" % "cloudwatch" % AwsVersion,
   "net.logstash.logback" % "logstash-logback-encoder" % "8.0",
   "joda-time" % "joda-time" % "2.13.0", //to fix "object joda is not a member.." error that appeared after dependency override akka-http-core_2.13

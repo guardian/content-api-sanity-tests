@@ -21,7 +21,6 @@ object MetaSuites {
   )
 
   def prodInfrequent(context: Context, wsClient: WSClient) = Seq(
-    //new JREVersionTest(context), disabled for now because it spams us every day
     new SSLExpiryTest(context, wsClient),
     new CrosswordsIndexingTest(context, wsClient)
   )
